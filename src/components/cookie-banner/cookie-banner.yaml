@@ -1,0 +1,6 @@
+previewLayout: cookie-banner/example
+
+type: 'layout'
+
+examples:
+  - name: default

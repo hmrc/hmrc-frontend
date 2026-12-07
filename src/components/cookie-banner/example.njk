@@ -1,0 +1,39 @@
+{% extends "main.html" %}
+
+{% from "govuk/components/cookie-banner/macro.njk" import govukCookieBanner %}
+
+{% block content %}
+
+{% set html %}
+  <p class="govuk-body">This example is so that we have a visual regression test that will help us spot when there's a change to the cookie banner.</p>
+  <p class="govuk-body">The content and markup is not intended as a reference for usage for HMRC services.</p>
+{% endset %}
+
+{{ govukCookieBanner({
+  ariaLabel: "Cookies on [name of service]",
+  messages: [
+    {
+      headingText: "Cookies on [name of service]",
+      html: html,
+      actions: [
+        {
+          text: "Accept analytics cookies",
+          type: "button"
+        },
+        {
+          text: "Reject analytics cookies",
+          type: "button"
+        },
+        {
+          text: "View cookies",
+          href: "#"
+        }
+      ]
+    }
+  ]
+}) }}
+
+{% endblock %}
+
+{% block footer %}
+{% endblock %}
