@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [7.50.0] - 2026-12-07
+
+- Updated npm audit exclusions
+
 ## [7.49.0] - 2026-12-07
 
 - Added Cookie Banner component example
