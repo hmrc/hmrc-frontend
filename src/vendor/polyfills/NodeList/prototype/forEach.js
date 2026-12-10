@@ -1,4 +1,4 @@
-(function(undefined) {
+(function() {
 
   // Detection from https://github.com/Financial-Times/polyfill-library/blob/987630a085e29226da16b5dc542042c687560191/polyfills/NodeList/prototype/forEach/detect.js
   var detect = (

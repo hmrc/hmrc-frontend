@@ -1,4 +1,4 @@
-module.exports = async (page, { beforeTakingScreenshot }) => {
+module.exports = async function beforeTakingScreenshotHelper (page, { beforeTakingScreenshot }){
   const allowedPageActions = {};
   const postInteractionWait = 250; // ms
 

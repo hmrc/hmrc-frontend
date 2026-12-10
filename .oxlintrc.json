@@ -1,37 +1,120 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "extends": [
-    "./node_modules/oxlint-config-presets/airbnb/base.json"
+  "plugins": [
+    "eslint",
+    "oxc",
+    "import",
+    "node",
+    "promise",
+    "jsdoc",
+    "jest",
+    "unicorn"
   ],
-  "options": {
-    "typeAware": false
-  },
   "env": {
     "builtin": true,
     "browser": true,
-    "node": true,
-    "jest": true
+    "node": true
   },
-  "globals": {
-    "page": "readonly",
-    "browser": "readonly",
-    "context": "readonly",
-    "puppeteerConfig": "readonly",
-    "jestPuppeteer": "readonly"
-  },
-  "ignorePatterns": [
-    "src/vendor/polyfills/**/*",
-    "backstop_data/**/*",
-    "sassdoc/**/*",
-    "package/**/*",
-    "webjar/**/*",
-    "webjar-dist/**/*",
-    "public/**/*",
-    "dist/**/*",
-    "examples/**/*"
-  ],
   "rules": {
-    "import/extensions": "allow",
-    "import/prefer-default-export": "allow"
-  }
+    "no-unused-vars": [
+      "error",
+      {
+        "args": "none"
+      }
+    ],
+    "no-empty": [
+      "error",
+      {
+        "allowEmptyCatch": true
+      }
+    ],
+    "no-new": "error",
+    "no-continue": "error",
+    "no-else-return": "error",
+    "no-multi-assign": "error",
+    "no-useless-concat": "error",
+    "prefer-template": "error",
+    "arrow-body-style": "off",
+    "prefer-object-has-own": "off",
+    "import/namespace": [
+      "error",
+      {
+        "allowComputed": true
+      }
+    ],
+    "import/no-duplicates": "error",
+    "import/no-named-as-default": "error",
+    "import/no-named-as-default-member": "error",
+    "import/no-self-import": "error",
+    "jsdoc/check-tag-names": [
+      "warn",
+      {
+        "definedTags": [
+          "preserve",
+          "jest-environment"
+        ]
+      }
+    ],
+    "jsdoc/require-param": "error",
+    "jsdoc/require-param-description": "off",
+    "jest/expect-expect": "off",
+    "jest/no-disabled-tests": "off",
+    "unicorn/no-anonymous-default-export": "error"
+  },
+  "settings": {
+    "jsdoc": {
+      "mode": "jsdoc",
+      "tagNamePreference": {
+        "abstract": "virtual"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/*.test.js",
+        "**/*.test.cjs",
+        "**/*.test.mjs"
+      ],
+      "env": {
+        "jest": true
+      },
+      "rules": {
+        "max-nested-callbacks": "off",
+        "unicorn/max-nested-calls": "off"
+      }
+    },
+    {
+      "files": [
+        "**/*.puppeteer.test.js",
+        "**/*.puppeteer.test.mjs"
+      ],
+      "globals": {
+        "page": "readonly",
+        "browser": "readonly",
+        "jestPuppeteer": "readonly"
+      }
+    },
+    {
+      "files": [
+        "**/*.config.js",
+        "**/*.config.cjs",
+        "**/*.config.mjs",
+        "**/.*.js",
+        "**/.*.cjs",
+        "**/.*.mjs",
+        "app/app.js",
+        "tasks/gulp/backstop-config.js"
+      ],
+      "rules": {
+        "unicorn/no-anonymous-default-export": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "dist/**",
+    "coverage/**",
+    "node_modules/**",
+    "CHANGELOG.md"
+  ]
 }

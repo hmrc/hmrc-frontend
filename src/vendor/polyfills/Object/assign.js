@@ -3,7 +3,7 @@ import 'govuk-frontend/govuk/vendor/polyfills/Function/prototype/bind'
 import './getOwnPropertyDescriptor'
 import './keys'
 
-(function (undefined) {
+(function () {
 
   // Detection from https://github.com/Financial-Times/polyfill-library/blob/987630a085e29226da16b5dc542042c687560191/polyfills/Object/assign/detect.js
   var detect = (
@@ -18,7 +18,7 @@ import './keys'
     // 7.1.13 ToObject ( argument )
     function toObject(argument) {
       if (argument === null || argument === undefined) {
-        throw new TypeError('Cannot call method on ' + argument);
+        throw new TypeError(`Cannot call method on ${argument}`);
       }
       return Object(argument);
     }
@@ -44,7 +44,6 @@ import './keys'
         var index1;
         var index2;
         var keys;
-        var key;
         var from;
         for (index1 = 0; index1 < sources.length; index1++) {
           var nextSource = sources[index1];

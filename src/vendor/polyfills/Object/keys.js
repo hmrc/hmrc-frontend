@@ -1,4 +1,4 @@
-(function(undefined) {
+(function() {
   // Detection from https://github.com/Financial-Times/polyfill-library/blob/987630a085e29226da16b5dc542042c687560191/polyfills/Object/keys/detect.js
   var detect = (
     'keys' in Object && (function () {
@@ -9,7 +9,7 @@
             // In ES6 Object.keys works on all object except `null` and `undefined`.
             Object.keys('');
             return true;
-        } catch (e) {
+        } catch {
             return false;
         }
     }())
@@ -70,14 +70,14 @@
       }
       for (var k in window) {
         try {
-          if (!excludedKeys['$' + k] && has.call(window, k) && window[k] !== null && typeof window[k] === 'object') {
+          if (!excludedKeys[`$${k}`] && has.call(window, k) && window[k] !== null && typeof window[k] === 'object') {
             try {
               equalsConstructorPrototype(window[k]);
-            } catch (e) {
+            } catch {
               return true;
             }
           }
-        } catch (e) {
+        } catch {
           return true;
         }
       }
@@ -90,7 +90,7 @@
       }
       try {
         return equalsConstructorPrototype(o);
-      } catch (e) {
+      } catch {
         return false;
       }
     };
