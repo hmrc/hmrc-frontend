@@ -5,7 +5,7 @@ import 'govuk-frontend/govuk/vendor/polyfills/Document'
 import 'govuk-frontend/govuk/vendor/polyfills/Element'
 import '../../document/querySelector'
 
-(function() {
+(function(undefined) {
   // Detection from https://github.com/Financial-Times/polyfill-library/blob/master/polyfills/Element/prototype/dataset/detect.js
   (function(){
     if (!document.documentElement.dataset) {
@@ -26,7 +26,7 @@ import '../../document/querySelector'
       for (var i = 0; i < attributes.length; i++) {
         var attribute = attributes[i];
 
-        if (attribute && attribute.name && (/^data-\w[\w-]*$/).test(attribute.name)) {
+        if (attribute && attribute.name && (/^data-\w[\w\-]*$/).test(attribute.name)) {
           var name = attribute.name;
           var value = attribute.value;
 

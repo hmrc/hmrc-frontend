@@ -1,4 +1,4 @@
-(function() {
+(function(undefined) {
 
     // Detection from https://github.com/Financial-Times/polyfill-library/blob/master/polyfills/Object/getOwnPropertyDescriptor/detect.js
     var detect = (
@@ -10,7 +10,7 @@
                     object,
                     "test"
                 ).value === 0;
-            } catch {
+            } catch (exception) {
                 return false
             }
         }())
@@ -38,7 +38,7 @@
                     object,
                     "sentinel"
                 ).value === 0;
-            } catch {
+            } catch (exception) {
                 // returns falsy
             }
         }
@@ -69,7 +69,7 @@
                 if (getOwnPropertyDescriptorFallback) {
                     try {
                         return getOwnPropertyDescriptorFallback.call(Object, object, property);
-                    } catch {
+                    } catch (exception) {
                         // try the shim if the real one doesn't work
                     }
                 }

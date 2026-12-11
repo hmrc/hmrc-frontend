@@ -115,6 +115,7 @@
     "dist/**",
     "coverage/**",
     "node_modules/**",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "src/vendor/polyfills/**/*"
   ]
 }
