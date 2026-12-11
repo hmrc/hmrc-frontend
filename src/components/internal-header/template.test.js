@@ -22,7 +22,7 @@ describe('Internal Header', () => {
       expect($logoLink.text().trim()).toEqual('HM Revenue & Customs');
     });
 
-    it('should have Tudor Crown logo ', () => {
+    it('should have Tudor Crown logo', () => {
       const $ = render('internal-header', examples.default);
 
       expect($('.hmrc-internal-header__logo-link > svg').html().trim()).toContain('<path class="cls-1" d="m28.5,16.6c');

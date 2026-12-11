@@ -86,7 +86,7 @@ describe('package/', () => {
 
     // Compare the expected directory listing with the files we expect
     // to be present
-    Promise.all([getActualPackageFiles(), getExpectedPackageFiles()])
+    return Promise.all([getActualPackageFiles(), getExpectedPackageFiles()])
       .then((results) => {
         const [actualPackageFiles, expectedPackageFiles] = results;
 
@@ -95,33 +95,33 @@ describe('package/', () => {
   });
 
   describe('README.md', () => {
-    it('is added', () => readFile(path.join(configPaths.package, 'README.md'), 'utf8')
-      .then((contents) => {
-        // Look for H1 matching 'GOV.UK Frontend' from existing README
-        expect(contents).toMatch(/^# HMRC Frontend/);
-      }).catch((error) => {
-        throw error;
-      }));
+    it('is added', () => {
+      return readFile(path.join(configPaths.package, 'README.md'), 'utf8')
+        .then((contents) => {
+          // Look for H1 matching 'GOV.UK Frontend' from existing README
+          expect(contents).toMatch(/^# HMRC Frontend/);
+        })
+    });
   });
 
   describe('LICENSE', () => {
-    it('is added', () => readFile(path.join(configPaths.package, 'LICENSE'), 'utf8')
-      .then((contents) => {
-        // Look for H1 matching 'GOV.UK Frontend' from existing README
-        expect(contents).toMatch(/^ {33}Apache License/);
-      }).catch((error) => {
-        throw error;
-      }));
+    it('is added', () => {
+      return readFile(path.join(configPaths.package, 'LICENSE'), 'utf8')
+        .then((contents) => {
+          // Look for H1 matching 'GOV.UK Frontend' from existing README
+          expect(contents).toMatch(/^ {33}Apache License/);
+        });
+    });
   });
 
   describe('govuk-prototype-kit.config.json', () => {
-    it('is added with correct package version included in assets', () => readFile(path.join(configPaths.package, 'govuk-prototype-kit.config.json'), 'utf8')
-      .then((contents) => {
-        expect(contents).toMatch(`/hmrc/accessible-autocomplete-${pkg.version}.js`);
-        expect(contents).toMatch(`/hmrc/accessible-autocomplete-${pkg.version}.css`);
-      }).catch((error) => {
-        throw error;
-      }));
+    it('is added with correct package version included in assets', () => {
+      return readFile(path.join(configPaths.package, 'govuk-prototype-kit.config.json'), 'utf8')
+        .then((contents) => {
+          expect(contents).toMatch(`/hmrc/accessible-autocomplete-${pkg.version}.js`);
+          expect(contents).toMatch(`/hmrc/accessible-autocomplete-${pkg.version}.css`);
+        })
+    });
   });
 
   describe('all.scss', () => {
