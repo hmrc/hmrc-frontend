@@ -2,7 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const pathToSinonjsBrowserPkgSrc = path.resolve(__dirname, '../../../node_modules/sinon/pkg/sinon.js');
 
-module.exports = async (page, { useFakeTimers }, viewport, isReference, browserContext) => {
+module.exports = async function initFakeTimers (page, { useFakeTimers }, viewport, isReference, browserContext) {
   if (useFakeTimers) {
     await page.addInitScript({
       content: `

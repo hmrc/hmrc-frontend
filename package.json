@@ -1,6 +1,6 @@
 {
   "name": "hmrc-frontend",
-  "version": "7.50.0",
+  "version": "7.51.0",
   "description": "Design patterns for HMRC frontends",
   "scripts": {
     "start": "gulp dev",
@@ -85,8 +85,8 @@
     "node-fetch": "^3.3.2",
     "nodemon": "^3.1.10",
     "nunjucks": "^3.2.4",
-    "oxlint": "^1.95.0",
-    "oxlint-config-presets": "0.1.20",
+    "oxlint": "^1.96.0",
+    "oxlint-config-presets": "0.1.34",
     "playwright-chromium": "^1.65.1",
     "playwright-core": "^1.65.1",
     "postcss": "^8.5.34",
