@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
-## [7.51.0] - 2026-12-11
+## [7.52.0] - 2026-12-14
+
+- Updated npm audit exclusions
+
+## [7.51.0] - 2026-12-14
 
 - oxlint rules to align hmrc-frontend closer to govuk-frontend
 - Changes to solve warnings and errors with new configuration
