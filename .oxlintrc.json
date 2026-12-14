@@ -6,7 +6,6 @@
     "import",
     "node",
     "promise",
-    "jsdoc",
     "jest",
     "unicorn"
   ],
@@ -46,28 +45,7 @@
     "import/no-named-as-default": "error",
     "import/no-named-as-default-member": "error",
     "import/no-self-import": "error",
-    "jsdoc/check-tag-names": [
-      "warn",
-      {
-        "definedTags": [
-          "preserve",
-          "jest-environment"
-        ]
-      }
-    ],
-    "jsdoc/require-param": "error",
-    "jsdoc/require-param-description": "off",
-    "jest/expect-expect": "off",
-    "jest/no-disabled-tests": "off",
     "unicorn/no-anonymous-default-export": "error"
-  },
-  "settings": {
-    "jsdoc": {
-      "mode": "jsdoc",
-      "tagNamePreference": {
-        "abstract": "virtual"
-      }
-    }
   },
   "overrides": [
     {
@@ -81,7 +59,9 @@
       },
       "rules": {
         "max-nested-callbacks": "off",
-        "unicorn/max-nested-calls": "off"
+        "unicorn/max-nested-calls": "off",
+        "jest/expect-expect": "off",
+        "jest/no-disabled-tests": "off"
       }
     },
     {
