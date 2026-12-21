@@ -48,6 +48,7 @@
   "GHSA-x5fp-wj9c-mxmx": "qs: devDependency only, no risk given our usage",
   "GHSA-4mjr-xmp4-gh2g": "qs: devDependency only, no risk given our usage",
   "GHSA-6pq8-jhm2-2vcw": "qs: devDependency only, no risk given our usage",
+  "GHSA-rfgr-cjwv-66j6": "semver: ReDoS in range parsing, no risk in out usage as only when taking in untrusted strings",
   "GHSA-6jpm-p5cq-9q44": "terser: devDependency only, no risk given our usage",
   "GHSA-37g9-w4hg-h9qr": "ws: devDependency only, no risk given our usage",
   "GHSA-mrhx-c7xc-m3w5": "zod: devDependency only, no risk given our usage"

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [7.52.0] - 2026-12-21
+
+- Updated npm dependencies and audit exclusions
+
 ## [7.52.0] - 2026-12-14
 
 - Updated npm audit exclusions
